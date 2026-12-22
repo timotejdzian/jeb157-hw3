@@ -86,22 +86,7 @@
 \begin{document}
 \maketitle
 
-\textbf{How the work is organised.} One script, \texttt{HW3\_script.R},
-produces everything: run it in a clean session with the working
-directory set to its folder. It uses base R plus \texttt{wooldridge},
-\texttt{lmtest} and \texttt{sandwich}. A single seed,
-\textbf{\texttt{set.seed(157)}}, is set once at the top. Tables go to
-\texttt{output/tables/}, figures to \texttt{output/figures/}, and the
-raw \texttt{wage1} data to \texttt{data/wage1\_raw.csv}.
-\textbf{Validity:} every check described below is recorded by a helper
-\texttt{add\_check()} into \texttt{output/audit\_checks.csv} (18
-checks); the script stops with an error if any of them fails.
-\textbf{Attempts that went wrong} are kept in the script under the
-comment \texttt{Attempt\ that\ went\ wrong} (four in total, described in
-the relevant sections below). They are executed, and their wrong result
-is written to the audit file. Those that draw random numbers are run
-through a helper that restores the random number stream afterwards, so
-they do not change any reported result.
+
 
 \subsection{1. Diversification, correlation, and market
 exposure}\label{diversification-correlation-and-market-exposure}
@@ -116,7 +101,7 @@ C\textsubscript{t}·b\textsubscript{i}. The same data are also kept as a
 long table with 30,000 rows (one per stock--month) holding the market
 shock, the exposure, the firm shock and the return.
 
-\textbf{An attempt that went wrong (kept in the script).} The natural
+\textbf{An attempt that went wrong.} The natural
 way to write the product,
 \texttt{matrix(market\_shock,\ 60,\ 500)\ *\ exposure}, is wrong. It
 runs without any warning, but R recycles the 500 exposures \emph{down
@@ -686,11 +671,7 @@ coefficient of the short model (\texttt{wage\ \textasciitilde{}\ educ})
 and the long model (\texttt{wage\ \textasciitilde{}\ educ\ +\ ability}).
 \texttt{replicate()} repeats both steps 500 times.
 
-\textbf{An attempt that went wrong.} Putting \texttt{set.seed()} inside
-the simulation function, to make it reproducible, restarts the same
-random numbers in every repetition: all samples are identical and the SD
-of the repeated estimates is exactly 0. The seed is therefore set once
-at the top of the script.
+
 
 \textbf{Education and ability} are strongly positively related: the
 correlation in our sample is 0.72 (population 2/√8 = 0.71), and a
